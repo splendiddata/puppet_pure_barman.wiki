@@ -5,7 +5,7 @@ For using PGBouncer:
     * Add or modify a line for database connection.
     * set hostname= to the DNS A-record that was used for registering all IPs of all cluster database servers ($pure_repmgr::dnsname, in the example below, this is testdb2.test).
 * Start pgbouncer
- cd /etc/pgpure/pgbouncer/conf/pgbouncer.conf ; sudo -u pgbouncer /usr/pgpure/pgbouncer/bin/pgbouncer -d pgbouncer.conf
+    cd /etc/pgpure/pgbouncer/conf/pgbouncer.conf ; sudo -u pgbouncer /usr/pgpure/pgbouncer/bin/pgbouncer -d pgbouncer.conf
 # Example config
     [databases]
     postgres = host=testdb2.test port=5432 user=postgres
