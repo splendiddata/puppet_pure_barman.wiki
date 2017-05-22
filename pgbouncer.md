@@ -14,7 +14,7 @@ For using PGBouncer:
     listen_port = 5432
     listen_addr = 127.0.0.1
     auth_type = trust
-    auth_file = pgbouncer.auth
+    auth_file = /etc/pgpure/pgbouncer/conf/pgbouncer.auth
     admin_users = postgres
     logfile = /var/log/pgpure/pgbouncer/pgbouncer.log
     pidfile = /var/run/pgbouncer/pgbouncer.pid
@@ -22,5 +22,35 @@ For using PGBouncer:
 # Example auth
     "postgres" ""
 # Starting pgbouncer
-    cd /etc/pgpure/pgbouncer/conf/
-    sudo -u pgbouncer /usr/pgpure/pgbouncer/bin/pgbouncer -d pgbouncer.conf
+    sudo -u pgbouncer /usr/pgpure/pgbouncer/bin/pgbouncer -d /etc/pgpure/pgbouncer/conf/pgbouncer.conf
+# Starting pgbouncer with a systemd unit file
+You can use the following as a unit file:
+    [Unit]
+    Description=PostgreSQL connection pooler
+    After=network.target
+    
+    [Service]
+    Type=simple
+    
+    User=pgbouncer
+    Group=pgbouncer
+    
+    ExecStart=/usr/pgpure/pgbouncer/bin/pgbouncer /etc/pgpure/pgbouncer/conf/pgbouncer.conf
+    ExecReload=/bin/kill -SIGHUP $MAINPID
+    
+    # Give a reasonable amount of time for the server to start up/shut down
+    TimeoutSec=300
+    
+    # Disable OOM kill on the pgbouncer proces
+    OOMScoreAdjust=-1000
+    
+    # Make sure the required runtimedir is present
+    RuntimeDirectory=pgbouncer
+    RuntimeDirectoryMode=1775
+    
+    [Install]
+    WantedBy=multi-user.target
+Place it in /usr/lib/systemd/system/pgbouncer.service and run the following commands:
+
+    sudo systemctl start pgbouncer.service
+    sudo systemctl enable pgbouncer.service
