@@ -7,18 +7,18 @@ For using PGBouncer:
 * Start pgbouncer
  cd /etc/pgpure/pgbouncer/conf/pgbouncer.conf ; sudo -u pgbouncer /usr/pgpure/pgbouncer/bin/pgbouncer -d pgbouncer.conf
 ==Example config==
- [databases]
- postgres = host=testdb2.test port=5432 user=postgres
- * = host=testdb2.test port=5432
- 
- [pgbouncer]
- listen_port = 5432
- listen_addr = 127.0.0.1
- auth_type = trust
- auth_file = pgbouncer.auth
- admin_users = postgres
- logfile = /var/log/pgpure/pgbouncer/pgbouncer.log
- pidfile = /var/run/pgbouncer/pgbouncer.pid
- user=pgbouncer
+> [databases]
+> postgres = host=testdb2.test port=5432 user=postgres
+> * = host=testdb2.test port=5432
+> 
+> [pgbouncer]
+> listen_port = 5432
+> listen_addr = 127.0.0.1
+> auth_type = trust
+> auth_file = pgbouncer.auth
+> admin_users = postgres
+> logfile = /var/log/pgpure/pgbouncer/pgbouncer.log
+> pidfile = /var/run/pgbouncer/pgbouncer.pid
+> user=pgbouncer
 ==Example auth==
- "postgres" ""
+`"postgres" ""`
