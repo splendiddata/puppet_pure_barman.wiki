@@ -3,9 +3,8 @@ For using PGBouncer:
 * Install pgbouncer. On a server wth the PostgresPURE repo available, you can use yum install pgbouncer.
 * Edit the pgbouncer config file. For PostgresPURE distribution, this is on /etc/pgpure/pgbouncer/conf/pgbouncer.conf
     * Add or modify a line for database connection.
-    * set hostname= to the DNS A-record that was used for registering all IPs of all cluster database servers ($pure_repmgr::dnsname, in the example below, this is testdb2.test).
-* Start pgbouncer
-    cd /etc/pgpure/pgbouncer/conf/pgbouncer.conf ; sudo -u pgbouncer /usr/pgpure/pgbouncer/bin/pgbouncer -d pgbouncer.conf
+    * set host= in the databases section to the DNS A-record that holds all IPs of all db servers of the replicated cluster ($pure_repmgr::dnsname, in the example below, testdb2.test is used).
+* Start pgbouncer (See below)
 # Example config
     [databases]
     postgres = host=testdb2.test port=5432 user=postgres
@@ -22,3 +21,6 @@ For using PGBouncer:
     user=pgbouncer
 # Example auth
     "postgres" ""
+# Starting pgbouncer
+    cd /etc/pgpure/pgbouncer/conf/
+    sudo -u pgbouncer /usr/pgpure/pgbouncer/bin/pgbouncer -d pgbouncer.conf
