@@ -5,6 +5,7 @@ For using PGBouncer:
     * Add or modify a line for database connection.
     * set host= in the databases section to the DNS A-record that holds all IPs of all db servers of the replicated cluster ($pure_repmgr::dnsname, in the example below, testdb2.test is used).
 * Start pgbouncer (See below)
+* Add corresponding lines in the pg_hba files of the database clusters, so that database connections from the host with pgpool are accepted...
 # Example config
     [databases]
     postgres = host=testdb2.test port=5432 user=postgres
@@ -21,6 +22,7 @@ For using PGBouncer:
     user=pgbouncer
 # Example auth
     "postgres" ""
+Of coarse, you should add auth lines for application users too...
 # Starting pgbouncer
     sudo -u pgbouncer /usr/pgpure/pgbouncer/bin/pgbouncer -d /etc/pgpure/pgbouncer/conf/pgbouncer.conf
 # Starting pgbouncer with a systemd unit file
